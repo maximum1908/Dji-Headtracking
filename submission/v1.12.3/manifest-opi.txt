@@ -1,0 +1,8 @@
+schema=1
+version=1.12.3
+board=c20t-esp32s3-v1
+profile=opi
+size=1219584
+sha256=4f23a8ef1f51a57ab35840c0576a4a3ea4b3fa3d3a9b9e001b8a7697e0a5d781
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.3/c20t-opi.bin
+notes=Kopfschalter erkennt Einzelklopfer auch bei kurzen gebündelten S.Bus-Lesevorgängen. Die Klopfdiagnose zeigt das Ereignis am zugehörigen Paket.
