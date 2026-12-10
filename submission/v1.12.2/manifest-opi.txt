@@ -1,0 +1,8 @@
+schema=1
+version=1.12.2
+board=c20t-esp32s3-v1
+profile=opi
+size=1219376
+sha256=4aa5fb6f30a941b87d3512bc809ec41432cc5dcc080d3f895a0ca4e7914044a2
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.2/c20t-opi.bin
+notes=Updates ohne PWM-Schalter: Kopfschalter wählen und in All-Zero installieren. Die Bridge prüft die DJI-Kopfdaten und die gemessene Gimbal-Mitte.
