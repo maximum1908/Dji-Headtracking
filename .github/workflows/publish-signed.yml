@@ -1,0 +1,38 @@
+name: Signierte Firmware veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths: ['submission/tag.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-stable-firmware
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Herkunft, Hardware und Binärdaten prüfen
+        run: python3 verify-release.py
+      - name: Geprüfte Dateien veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(cat submission/tag.txt)
+          assets="submission/$tag"
+          # Keep old stable versions immutable. Verify draft asset digests before publishing.
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/existing.json"
+          python3 verify-release.py --releases "$RUNNER_TEMP/existing.json"
+          if ! jq -e --arg tag "$tag" 'any(.[][]; .tag_name == $tag and .draft)' "$RUNNER_TEMP/existing.json" >/dev/null; then
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "DJI Head Tracking Gimbal $tag" --notes-file "$RUNNER_TEMP/release-notes"
+          fi
+          gh release upload "$tag" --clobber "$assets"/c20t-{dio,opi}.bin "$assets"/manifest-{dio,opi}.txt{,.sig}
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/uploaded.json"
+          python3 verify-release.py --verify-upload "$RUNNER_TEMP/uploaded.json"
+          gh release edit "$tag" --draft=false --latest
