@@ -1,0 +1,8 @@
+schema=1
+version=1.12.1
+board=c20t-esp32s3-v1
+profile=opi
+size=1219104
+sha256=e00edb8d059894b623720433fa62514af1c386a60c37e868381676d7ad2c0fb8
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.1/c20t-opi.bin
+notes=Gierbereich des C-20T auf ±160° erweitert. Die bisherige Übersetzung zwischen Kopfbewegung und Gierwinkel gilt weiter.
