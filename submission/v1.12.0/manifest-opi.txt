@@ -1,0 +1,8 @@
+schema=1
+version=1.12.0
+board=c20t-esp32s3-v1
+profile=opi
+size=1218944
+sha256=c85c00d5a104d8cfdf130697ceeeb33a0d376c4bc308cf241b01a9002e03e8ac
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.0/c20t-opi.bin
+notes=WLAN-Einrichtung, automatische Versionsprüfung und manuell freigegebene, signierte Firmware-Updates.
