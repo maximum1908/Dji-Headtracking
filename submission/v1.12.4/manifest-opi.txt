@@ -1,0 +1,8 @@
+schema=1
+version=1.12.4
+board=c20t-esp32s3-v1
+profile=opi
+size=1219680
+sha256=389e5c1dca567779210a78dcd864674f8cb9258a6aaecef0cd979792c109c3fa
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.4/c20t-opi.bin
+notes=PWM hat zwei Stellungen: unten für Gimbal aktiv, oben für All-Zero. Die Bedienseite zeigt die erkannte Stellung mit Pulsbreite.
