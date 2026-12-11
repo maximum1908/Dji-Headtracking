@@ -1,0 +1,27 @@
+name: WLAN-Firmware freigeben
+on:
+  push:
+    branches: [main]
+    paths: ['submission/wlan-tag.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-gimbal-wlan
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Signierte Freigabe prüfen und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(cat submission/wlan-tag.txt)
+          [[ "$tag" =~ ^wlan-r[1-9][0-9]*$ ]]
+          python3 publish-wlan.py "$tag" "submission/$tag" --public-key release-public.pem
