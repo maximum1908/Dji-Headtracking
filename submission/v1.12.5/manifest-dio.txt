@@ -1,0 +1,8 @@
+schema=1
+version=1.12.5
+board=c20t-esp32s3-v1
+profile=dio
+size=1214288
+sha256=86ec0c263cd48485ca0bad6af641fa7df808c25acaebae0227864dfe00cfa0a7
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.5/c20t-dio.bin
+notes=Ein einzelnes zusätzliches S.Bus-Startbyte zwischen pünktlichen Paketen unterbricht die Klopferkennung nicht mehr. Der Live-Status zählt Klopfkandidaten, bestätigte Einzelklopfer und übersprungene Startbytes.
