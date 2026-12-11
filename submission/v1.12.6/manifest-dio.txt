@@ -1,0 +1,8 @@
+schema=1
+version=1.12.6
+board=c20t-esp32s3-v1
+profile=dio
+size=1211312
+sha256=e9ce57ac1f4fb17a827b77157d0543b77057c4d3e6c33a9a4e9f1dbc04f2b81d
+url=https://github.com/maximum1908/Dji-Headtracking/releases/download/v1.12.6/c20t-dio.bin
+notes=Der Kopfschalter verwendet wieder die feste Einzelklopfer-Erkennung aus v10 mit 420 ms Doppelklopfer-Wartezeit. Frühere Klopfregler entfallen. Die gewählte Schaltquelle und deine Gimbal-Einstellungen werden übernommen.
