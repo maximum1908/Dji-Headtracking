@@ -3,7 +3,9 @@ Dji Headtracking over SBUS
 
 Die DJI Goggles 3 liefern Kopfbewegungen über die O4 Air Unit Pro an den ESP32-S3. Die Bridge steuert den C-20T-Gimbal und stellt die Bedienoberfläche im Browser bereit. Die Bilder zeigen die Verkabelung und die Bedienseite mit Beispieldaten.
 
-## Aktueller Gimbal-Stand · WLAN R5
+## Aktueller Gimbal-Stand · WLAN R6
+
+**Neu: Klopfstärke einstellen.** Auf der Startseite regelt ein Schieberegler die benötigte Klopfstärke von **1 (leicht)** bis **10 (kräftig)**. **Stufe 5** entspricht der bisherigen Erkennung. Nach **Speichern** bleibt der Wert auch nach dem Ausschalten erhalten. Beim Update bestehender Einstellungen wird automatisch Stufe 5 übernommen. Der Regler wirkt nur beim Kopfschalter; die Prüfung auf Doppelklopfer bleibt aktiv.
 
 Die Firmware basiert auf v10-K2 mit dem Zwei-Positionen-Kopfschalter und beidseitig bis zu 160° Gier-Sollwinkel. Direkt auf der **Startseite** und unter **Firmware & WLAN** können bis zu fünf 2,4-GHz-WLANs dauerhaft gespeichert, ausgewählt und gelöscht werden. Ist das gewählte WLAN nicht erreichbar, versucht der ESP32 die anderen gespeicherten Netzwerke.
 
@@ -13,9 +15,9 @@ Der ESP32 prüft GitHub beim Verbinden und alle zwölf Stunden, sobald All-Zero 
 
 Zur Einrichtung mit **C20T-Gimbal** verbinden und **http://192.168.4.1/** öffnen. Nach dem Verbinden zeigt die Oberfläche zusätzlich die Adresse im Heim-WLAN. Gespeicherte Zugangsdaten bleiben nach dem Ausschalten erhalten. Personen mit Zugriff auf das Modell- oder Heim-WLAN können die Oberfläche bedienen.
 
-[WLAN R5 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r5)
+[WLAN R6 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r6)
 
-USB-Installation und Portalstart wurden am DIO-Gerät bestätigt. Die erste Internetverbindung und ein vollständiger GitHub-Update-Durchlauf müssen nach der WLAN-Einrichtung am Modell geprüft werden.
+WLAN R6 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. Der neue Regler wurde noch nicht am echten Gimbal erprobt.
 
 ## Verkabelung
 

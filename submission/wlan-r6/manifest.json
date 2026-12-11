@@ -1,0 +1,30 @@
+{
+  "version": "wlan-r6",
+  "revision": 6,
+  "hardware": "C20T-Bridge ESP32-S3",
+  "partition": "no_fs",
+  "profiles": [
+    {
+      "profile": "DIO",
+      "url": "https://github.com/maximum1908/Dji-Headtracking/releases/download/wlan-r6/C20T-WLAN-R6-DIO.c20t",
+      "size": 1219018,
+      "sha256": "ab686e89f46d89947d6ced80a82828e70ab152e397355a97102b3d3e6db5b006",
+      "app_sha256": "817c07bf865c8f7d89b9ab7ae5ec5bf5335aba6cf2ffed4867b9258ed1aa2533",
+      "format": "C20TOTA1",
+      "signature": "ECDSA-P256-SHA256"
+    },
+    {
+      "profile": "OPI",
+      "url": "https://github.com/maximum1908/Dji-Headtracking/releases/download/wlan-r6/C20T-WLAN-R6-OPI.c20t",
+      "size": 1224762,
+      "sha256": "768f52eda2beb5b60bb483ca86a2be15e772c7233e92093f5dfc86a82a1dceb1",
+      "app_sha256": "2aa99abf5e83faca16fc1e7ad1145d6decc5433a3d07845f51f7bfc341a229c0",
+      "format": "C20TOTA1",
+      "signature": "ECDSA-P256-SHA256"
+    }
+  ],
+  "mac_installer": {
+    "url": "https://github.com/maximum1908/Dji-Headtracking/releases/download/wlan-r6/C20T-WLAN-R6-Mac-Installer.zip",
+    "sha256": "88a906d1c0256762d890b34fde71d77958259f4920064fe966cc41fdf97f7c0a"
+  }
+}
