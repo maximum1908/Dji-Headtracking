@@ -3,9 +3,24 @@ Dji Headtracking over SBUS
 
 Die DJI Goggles 3 liefern Kopfbewegungen über die O4 Air Unit Pro an den ESP32-S3. Die Bridge steuert den C-20T-Gimbal und stellt die Bedienoberfläche im Browser bereit. Die Bilder zeigen die Verkabelung und die Bedienseite mit Beispieldaten.
 
-## Aktueller Gimbal-Stand · WLAN R6
+## Aktueller Gimbal-Stand · WLAN R7
 
-**Neu: Klopfstärke einstellen.** Auf der Startseite regelt ein Schieberegler die benötigte Klopfstärke von **1 (leicht)** bis **10 (kräftig)**. **Stufe 5** entspricht der bisherigen Erkennung. Nach **Speichern** bleibt der Wert auch nach dem Ausschalten erhalten. Beim Update bestehender Einstellungen wird automatisch Stufe 5 übernommen. Der Regler wirkt nur beim Kopfschalter; die Prüfung auf Doppelklopfer bleibt aktiv.
+**Neu: Status-LED auf dem ESP.** Die RGB-LED der Heemol ESP32-S3 Mini / üblichen FH4R2-SuperMini-Bauform wird an GPIO48 mit reduzierter Helligkeit verwendet. Auf der Startseite stehen der aktuelle Zustand und die vollständige Legende.
+
+| LED | Bedeutung |
+| --- | --- |
+| Grün dauerhaft | Headtracking aktiv |
+| Grün kurz / Grün dann Blau | All-Zero mit Internet-WLAN / nur lokales WLAN |
+| Blau blinkend | WLAN-Verbindung oder Suche |
+| Gelb 1× / 2× / 3× | DJI-Signal fehlt / gewähltes PWM-Signal fehlt / Gimbal fehlt oder meldet Fehler |
+| Türkis blinkend | GitHub-Prüfung oder Diagnoseaufnahme |
+| Violett 2× / schnell / dauerhaft | Update verfügbar / Installation / geprüft, Neustart folgt |
+| Rot 2× / schnell | Updatefehler für zehn Sekunden / Start- oder Speicherfehler |
+| Weiß blinkend | Start / Selbsttest |
+
+Installation und fehlende Steuersignale haben Vorrang. Beim Kopfschalter wird kein PWM-Signal benötigt. Fehlendes Heim-WLAN überdeckt aktives Headtracking nicht. Gelb dauerhaft bedeutet: frische Mittelposition wird erfasst. Andere ESP32-S3-Boards können eine andere LED-Belegung haben.
+
+**Klopfstärke einstellen.** Auf der Startseite regelt ein Schieberegler die benötigte Klopfstärke von **1 (leicht)** bis **10 (kräftig)**. **Stufe 5** entspricht der bisherigen Erkennung. Nach **Speichern** bleibt der Wert auch nach dem Ausschalten erhalten. Beim Update bestehender Einstellungen wird automatisch Stufe 5 übernommen. Der Regler wirkt nur beim Kopfschalter; die Prüfung auf Doppelklopfer bleibt aktiv.
 
 Die Firmware basiert auf v10-K2 mit dem Zwei-Positionen-Kopfschalter und beidseitig bis zu 160° Gier-Sollwinkel. Direkt auf der **Startseite** und unter **Firmware & WLAN** können bis zu fünf 2,4-GHz-WLANs dauerhaft gespeichert, ausgewählt und gelöscht werden. Ist das gewählte WLAN nicht erreichbar, versucht der ESP32 die anderen gespeicherten Netzwerke.
 
@@ -15,9 +30,9 @@ Der ESP32 prüft GitHub beim Verbinden und alle zwölf Stunden, sobald All-Zero 
 
 Zur Einrichtung mit **C20T-Gimbal** verbinden und **http://192.168.4.1/** öffnen. Nach dem Verbinden zeigt die Oberfläche zusätzlich die Adresse im Heim-WLAN. Gespeicherte Zugangsdaten bleiben nach dem Ausschalten erhalten. Personen mit Zugriff auf das Modell- oder Heim-WLAN können die Oberfläche bedienen.
 
-[WLAN R6 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r6)
+[WLAN R7 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r7)
 
-WLAN R6 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. Der neue Regler wurde noch nicht am echten Gimbal erprobt.
+WLAN R7 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. LED-Prioritäten, Blinkmuster und der LED-Livestatus sind automatisch geprüft. Die Anzeige auf der konkreten Heemol-Platine und der Klopfstärkeregler müssen noch am Gerät erprobt werden.
 
 ## Verkabelung
 
