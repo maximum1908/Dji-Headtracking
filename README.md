@@ -3,9 +3,9 @@ Dji Headtracking over SBUS
 
 Die DJI Goggles 3 liefern Kopfbewegungen über die O4 Air Unit Pro an den ESP32-S3. Die Bridge steuert den C-20T-Gimbal und stellt die Bedienoberfläche im Browser bereit. Die Bilder zeigen die Verkabelung und die Bedienseite mit Beispieldaten.
 
-## Aktueller Gimbal-Stand · WLAN R7
+## Aktueller Gimbal-Stand · WLAN R8
 
-**Neu: Status-LED auf dem ESP.** Die RGB-LED der Heemol ESP32-S3 Mini / üblichen FH4R2-SuperMini-Bauform wird an GPIO48 mit reduzierter Helligkeit verwendet. Auf der Startseite stehen der aktuelle Zustand und die vollständige Legende.
+**Neu: Status-LED auf dem ESP.** Die RGB-LED der blauen Heemol ESP32-S3 Mini / ESP32-S3-Zero (V1.856) wird an **GPIO21** mit RGB-Farbreihenfolge und reduzierter Helligkeit verwendet. **R8 korrigiert die in R7 für diese Platine falsch gewählte GPIO48-Belegung.** Der Produkt-Pinplan bestätigt GPIO21; die LED blinkt auf dem getesteten Gerät wie vorgesehen gelb, solange kein DJI-Signal ankommt. Auf der Startseite stehen der aktuelle Zustand und die vollständige Legende.
 
 | LED | Bedeutung |
 | --- | --- |
@@ -30,9 +30,9 @@ Der ESP32 prüft GitHub beim Verbinden und alle zwölf Stunden, sobald All-Zero 
 
 Zur Einrichtung mit **C20T-Gimbal** verbinden und **http://192.168.4.1/** öffnen. Nach dem Verbinden zeigt die Oberfläche zusätzlich die Adresse im Heim-WLAN. Gespeicherte Zugangsdaten bleiben nach dem Ausschalten erhalten. Personen mit Zugriff auf das Modell- oder Heim-WLAN können die Oberfläche bedienen.
 
-[WLAN R7 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r7)
+[WLAN R8 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r8)
 
-WLAN R7 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. LED-Prioritäten, Blinkmuster und der LED-Livestatus sind automatisch geprüft. Die Anzeige auf der konkreten Heemol-Platine und der Klopfstärkeregler müssen noch am Gerät erprobt werden.
+WLAN R8 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. LED-Prioritäten, Blinkmuster und der LED-Livestatus sind automatisch geprüft. Die USB-Installation auf einem neuen Heemol-S3-Zero und das gelbe LED-Blinksignal ohne DJI-Eingang sind praktisch bestätigt. Die übrigen Betriebsfarben sowie der Klopfstärkeregler müssen noch im angeschlossenen Gimbalsystem geprüft werden.
 
 ## Verkabelung
 
