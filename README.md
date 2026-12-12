@@ -3,9 +3,11 @@ Dji Headtracking over SBUS
 
 Die DJI Goggles 3 liefern Kopfbewegungen über die O4 Air Unit Pro an den ESP32-S3. Die Bridge steuert den C-20T-Gimbal und stellt die Bedienoberfläche im Browser bereit. Die Bilder zeigen die Verkabelung und die Bedienseite mit Beispieldaten.
 
-## Aktueller Gimbal-Stand · WLAN R8
+## Aktueller Gimbal-Stand · WLAN R9
 
-**Neu: Status-LED auf dem ESP.** Die RGB-LED der blauen Heemol ESP32-S3 Mini / ESP32-S3-Zero (V1.856) wird an **GPIO21** mit RGB-Farbreihenfolge und reduzierter Helligkeit verwendet. **R8 korrigiert die in R7 für diese Platine falsch gewählte GPIO48-Belegung.** Der Produkt-Pinplan bestätigt GPIO21; die LED blinkt auf dem getesteten Gerät wie vorgesehen gelb, solange kein DJI-Signal ankommt. Auf der Startseite stehen der aktuelle Zustand und die vollständige Legende.
+**Neu: stabileres WLAN und Schutz am PWM-Eingang.** Auf dem getesteten Heemol ESP32-S3-Zero blieb die lokale Verbindung nach Reduktion der WLAN-Sendeleistung auf **8,5 dBm** stabil; R9 setzt diese Einstellung bei jedem Start. Die Reichweite zu Handy und Heim-WLAN kann dadurch geringer sein. Zusätzlich begrenzt R9 starke Störungen an **GP5**, die zuvor einen nachgewiesenen Interrupt-Watchdog und ESP-Neustart auslösen konnten. Normale Servopulse bleiben auswertbar. Der Watchdog bleibt aktiv.
+
+**Status-LED auf dem ESP.** Die RGB-LED der blauen Heemol ESP32-S3 Mini / ESP32-S3-Zero (V1.856) wird an **GPIO21** mit RGB-Farbreihenfolge und reduzierter Helligkeit verwendet. **R8 korrigiert die in R7 für diese Platine falsch gewählte GPIO48-Belegung.** Der Produkt-Pinplan bestätigt GPIO21; die LED blinkt auf dem getesteten Gerät wie vorgesehen gelb, solange kein DJI-Signal ankommt. Auf der Startseite stehen der aktuelle Zustand und die vollständige Legende.
 
 | LED | Bedeutung |
 | --- | --- |
@@ -30,9 +32,9 @@ Der ESP32 prüft GitHub beim Verbinden und alle zwölf Stunden, sobald All-Zero 
 
 Zur Einrichtung mit **C20T-Gimbal** verbinden und **http://192.168.4.1/** öffnen. Nach dem Verbinden zeigt die Oberfläche zusätzlich die Adresse im Heim-WLAN. Gespeicherte Zugangsdaten bleiben nach dem Ausschalten erhalten. Personen mit Zugriff auf das Modell- oder Heim-WLAN können die Oberfläche bedienen.
 
-[WLAN R8 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r8)
+[WLAN R9 für Mac, DIO und OPI herunterladen](https://github.com/maximum1908/Dji-Headtracking/releases/tag/wlan-r9)
 
-WLAN R8 wurde für DIO und OPI gebaut und mit aufgezeichneten Kopfbewegungen sowie zusätzlichen Tests für Klopfstärke und gespeicherte Einstellungen geprüft. LED-Prioritäten, Blinkmuster und der LED-Livestatus sind automatisch geprüft. Die USB-Installation auf einem neuen Heemol-S3-Zero und das gelbe LED-Blinksignal ohne DJI-Eingang sind praktisch bestätigt. Die übrigen Betriebsfarben sowie der Klopfstärkeregler müssen noch im angeschlossenen Gimbalsystem geprüft werden.
+WLAN R9 wurde für DIO und OPI gebaut. Die automatischen Prüfungen umfassen aufgezeichnete Kopfbewegungen, Klopfstärke, gespeicherte Einstellungen, WLAN-Verwaltung, LED-Anzeige sowie normale PWM-Pulse, Störflanken und Wiederanlauf. Auf dem angeschlossenen Heemol-S3-Zero wurde die endgültige DIO-Firmware per USB installiert und ihr Neustart mit 8,5 dBm überprüft. Im vorherigen Diagnosetest bestätigte der Nutzer wiederholte stabile Seitenaufrufe; über fünf Minuten wurden keine CPU-Neustarts aufgezeichnet. Die elektrische Ursache der Funkprobleme sowie der Betrieb mit eingeschaltetem O4/Gimbal/Empfänger sind damit noch nicht vollständig geprüft.
 
 ## Verkabelung
 
